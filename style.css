@@ -1,0 +1,343 @@
+/*
+ * CSS Personalizado con Variables y Diseño Específico
+ * Clínica Dermatológica Piel Sana y Radiante
+ */
+
+/* 1. Variables CSS para Paleta de Colores */
+:root {
+    /* Paleta de Colores */
+    --color-primary: #2C3E50; /* Gris Oscuro Azulado */
+    --color-secondary: #18BC9C; /* Verde Menta (Principal) */
+    --color-accent: #F39C12; /* Naranja (Acento) */
+
+    /* Variantes de Color */
+    --color-primary-light: #f8f9fa; /* Fondo claro para secciones */
+    --color-primary-dark: #233140; /* Footer/Navbar más oscuro */
+    --color-accent-dark: #d5870f; /* Acento oscuro para hover */
+    
+    /* Tipografía */
+    --font-family-base: Arial, sans-serif;
+    
+    /* Espaciado/Sombras */
+    --shadow-base: 0 4px 12px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* 2. Estilos Globales y Tipografía */
+body {
+    font-family: var(--font-family-base);
+    color: var(--color-primary);
+    scroll-behavior: smooth; /* Funcionalidad: Scroll Suave */
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+}
+
+/* Clases de utilidad para colores basados en variables */
+.text-primary-custom { color: var(--color-primary) !important; }
+.bg-primary-custom { background-color: var(--color-primary) !important; }
+.bg-primary-custom-light { background-color: var(--color-primary-light) !important; }
+.text-secondary-custom { color: var(--color-secondary) !important; }
+.bg-secondary-custom { background-color: var(--color-secondary) !important; }
+.text-accent-custom { color: var(--color-accent) !important; }
+.bg-accent-custom { background-color: var(--color-accent) !important; }
+
+/* Botones personalizados con hover */
+.btn-cta-lg {
+    background-color: var(--color-secondary);
+    color: white;
+    padding: 1rem 2.5rem;
+    font-size: 1.25rem;
+    border: 2px solid var(--color-secondary);
+    transition: background-color 0.3s, border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 4px 8px rgba(24, 188, 156, 0.4);
+}
+
+.btn-cta-lg:hover {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(44, 62, 80, 0.3);
+}
+
+.btn-accent-custom-dark {
+    background-color: var(--color-accent);
+    color: white;
+    border: 1px solid var(--color-accent);
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.btn-accent-custom-dark:hover {
+    background-color: var(--color-accent-dark);
+    border-color: var(--color-accent-dark);
+    color: white;
+    transform: scale(1.02);
+}
+
+.btn-primary-custom {
+    background-color: var(--color-primary);
+    color: white;
+    border: 1px solid var(--color-primary);
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.btn-primary-custom:hover {
+    background-color: var(--color-secondary);
+    border-color: var(--color-secondary);
+    color: white;
+}
+
+/* 3. Navegación (Menú Fijo) */
+#main-navbar {
+    background-color: var(--color-primary-dark);
+    box-shadow: var(--shadow-base);
+    z-index: 1030;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--color-secondary) !important;
+    transition: color 0.3s;
+}
+
+.navbar-brand:hover {
+    color: var(--color-accent) !important;
+}
+
+.navbar-nav .nav-link {
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+    color: var(--color-secondary) !important;
+}
+
+/* 4. Sección Inicio (Hero Banner) */
+.hero-banner {
+    min-height: 85vh; /* Altura mínima para visibilidad */
+    background: linear-gradient(rgba(44, 62, 80, 0.7), rgba(44, 62, 80, 0.7)), 
+                url("https://i.postimg.cc/CxdSj9fJ/Gemini-Generated-Image-mbijj1mbijj1mbij.png") no-repeat center center/cover;
+    background-attachment: fixed; /* Efecto Parallax sutil */
+    padding-top: 5rem; /* Espacio para el menú fijo */
+}
+
+/* 5. Sección Servicios (Cards) */
+.service-img {
+    height: 200px;
+    width: 100%;
+    object-fit: cover; /* Imágenes responsive con object-fit: cover */
+}
+
+.service-card {
+    border: none;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s; /* Efecto hover en tarjetas */
+    border-radius: 10px;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg) !important;
+}
+
+/* 6. Sección Equipo */
+.team-profile {
+    border-radius: 15px;
+    background-color: white;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.team-profile:hover {
+    transform: scale(1.03);
+    box-shadow: var(--shadow-lg) !important;
+}
+
+.team-photo {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border: 5px solid var(--color-secondary);
+}
+
+/* 7. Sección Testimonios (Cards y Animaciones) */
+.testimonial-card {
+    border: none;
+    border-radius: 10px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+    padding: 10px; /* Padding para el borde animado */
+}
+
+/* Borde Animado (Arcoíris) */
+@keyframes rainbow-border {
+    0% { border: 4px solid #ff0000; } /* Rojo */
+    15% { border: 4px solid #ff7f00; } /* Naranja */
+    30% { border: 4px solid #ffff00; } /* Amarillo */
+    45% { border: 4px solid #00ff00; } /* Verde */
+    60% { border: 4px solid #0000ff; } /* Azul */
+    75% { border: 4px solid #4b0082; } /* Índigo */
+    100% { border: 4px solid #ff0000; } /* Violeta/Rojo */
+}
+
+.rainbow-border-1 { animation: rainbow-border 8s linear infinite reverse; }
+.rainbow-border-2 { animation: rainbow-border 8s linear infinite; animation-delay: 1s; }
+.rainbow-border-3 { animation: rainbow-border 8s linear infinite reverse; animation-delay: 2s; }
+.rainbow-border-4 { animation: rainbow-border 8s linear infinite; animation-delay: 3s; }
+
+.testimonial-photo {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 3px solid var(--color-accent);
+    object-fit: cover;
+}
+
+/* Animación de Latido (Heartbeat) */
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.heartbeat-animate {
+    animation: heartbeat 1.5s infinite;
+}
+
+/* Estilo para los controles del carrusel fuera del grupo de cards */
+.carousel-control-prev, .carousel-control-next {
+    position: static; /* Sacarlos de la posición absoluta por defecto */
+    opacity: 1; /* Asegurar visibilidad */
+    width: auto;
+    color: var(--color-primary);
+    transition: color 0.3s;
+}
+
+.carousel-control-prev:hover, .carousel-control-next:hover {
+    color: var(--color-secondary);
+}
+
+.carousel-control-prev-icon, .carousel-control-next-icon {
+    display: none; /* Ocultar iconos por defecto de Bootstrap */
+}
+
+/* 8. Sección Contacto */
+.contact-card {
+    border: none;
+    background-color: white;
+    border-left: 5px solid var(--color-secondary);
+}
+
+/* Animación hover en tarjeta de contacto */
+.hover-animate {
+    transition: transform 0.4s ease-in-out, box-shadow 0.4s ease-in-out;
+}
+
+.hover-animate:hover {
+    transform: rotateY(5deg) scale(1.02);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Estilo para el formulario */
+#contact-form {
+    padding: 20px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: var(--shadow-base); /* Sombra en formulario */
+}
+
+/* 9. Footer */
+footer {
+    background-color: var(--color-primary-dark);
+}
+
+.social-icon-link {
+    transition: color 0.3s, transform 0.3s;
+}
+
+.social-icon-link:hover {
+    color: var(--color-accent) !important;
+    transform: scale(1.1);
+}
+
+/* 10. Responsividad (Media Queries) */
+
+/* Scrollspy Adjustment para Navbar fija */
+/* Ajuste de padding-top para el cuerpo para que el contenido no quede bajo el navbar fijo */
+body {
+    padding-top: 4.5rem; /* Espacio para navbar en desktop */
+}
+
+@media (max-width: 991.98px) {
+    /* Ajuste para pantallas pequeñas (móviles/tablets) */
+    body {
+        padding-top: 4.5rem; /* Ajuste para navbar colapsada */
+    }
+    
+    .hero-banner {
+        min-height: 60vh;
+        padding-top: 4.5rem;
+    }
+
+    .carousel-item .row > div:nth-child(n+3) {
+        display: none; /* Mostrar solo 2 cards en tablets/móviles */
+    }
+
+    .col-lg-3.col-md-6 {
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+}
+
+@media (max-width: 767.98px) {
+    /* Ajuste más estricto para móviles */
+    .hero-banner {
+        min-height: 50vh;
+    }
+    
+    h1 {
+        font-size: 2rem !important;
+    }
+
+    .btn-cta-lg {
+        padding: 0.8rem 1.5rem;
+        font-size: 1rem;
+    }
+    
+    /* Mostrar solo 1 card por vista en móviles */
+    .carousel-item .row > div {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+    
+    .carousel-item .row > div:not(:first-child) {
+        display: none;
+    }
+    
+    /* Mostrar los controles del carrusel en línea con el contenido */
+    .row > .col-1 {
+        flex: 0 0 50px;
+        max-width: 50px;
+    }
+    
+    .col-10 {
+        flex: 1 0 calc(100% - 100px);
+        max-width: calc(100% - 100px);
+    }
+}
+
+/* Animación de Pulso para CTA */
+@keyframes pulse {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(24, 188, 156, 0.7); }
+    70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(24, 188, 156, 0); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(24, 188, 156, 0); }
+}
+
+.pulse-animate {
+    animation: pulse 2s infinite;
+}
